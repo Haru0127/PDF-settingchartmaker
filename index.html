@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>PA表 & セッティング図メーカー</title>
+  <link rel="stylesheet" href="style.css?v=20">
+  <script src="https://unpkg.com" defer></script>
+</head>
+<body>
+
+<div id="msg">PDF変換中...</div>
+
+<header>
+  <button class="blue" onclick="document.getElementById('fileIn').click()">📄 PDF/画像読込</button>
+  <input type="file" id="fileIn" accept=".pdf,application/pdf,image/*">
+  <button onclick="saveJSON()">💾 保存</button>
+  <button onclick="document.getElementById('jsonIn').click()">📂 読込</button>
+  <input type="file" id="jsonIn" accept=".json">
+  <button class="green" onclick="window.print()">📤 PDF/印刷保存</button>
+  <button onclick="savePNG()">📷 画像保存</button>
+</header>
+
+<div class="bar">
+  <button class="blue" onclick="addText()">＋文字</button>
+  <button id="penBtn" onclick="togglePen()">✏️ペン</button>
+  <button onclick="addStamp('Vo','#ef4444')">🎤Vo</button>
+  <button onclick="addStamp('Gt1','#3b82f6')">🎸Gt1</button>
+  <button onclick="addStamp('Gt2','#06b6d4')">🎸Gt2</button>
+  <button onclick="addStamp('Ba','#8b5cf6')">🎸Ba</button>
+  <button onclick="addStamp('Dr','#f59e0b')">🥁Dr</button>
+  <button onclick="addStamp('Key','#10b981')">🎹Key</button>
+  <button onclick="addStamp('Amp','#4b5563')">🔊Amp</button>
+  <button onclick="addStamp('Mon','#64748b')">🔈返し</button>
+  <button onclick="addStamp('DI','#0f766e')">📦DI</button>
+  <button class="red" onclick="delSelected()">🗑削除</button>
+</div>
+
+<div class="main">
+  <canvas id="c" width="794" height="1123"></canvas>
+</div>
+
+<footer>
+  <div style="display:flex;gap:4px;align-items:center;">
+    <button onclick="chgPage(-1)">◀</button>
+    <span id="pgInfo" style="font-size:12px;min-width:34px;text-align:center;">1/1</span>
+    <button onclick="chgPage(1)">▶</button>
+  </div>
+  <div style="display:flex;gap:4px;">
+    <button onclick="moveSel(0,-4)">↑</button>
+    <button onclick="moveSel(0,4)">↓</button>
+    <button onclick="moveSel(-4,0)">←</button>
+    <button onclick="moveSel(4,0)">→</button>
+  </div>
+  <div style="display:flex;gap:4px;">
+    <button onclick="resizeSel(-2)">小</button>
+    <button onclick="resizeSel(2)">大</button>
+    <button onclick="editSelText()">✏️修正</button>
+  </div>
+</footer>
+
+<script src="app.js?v=20"></script>
+</body>
+</html>
